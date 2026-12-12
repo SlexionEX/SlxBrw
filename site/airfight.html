@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AirFight 空战飞行游戏 — 二战题材模块化损伤 dogfight，真实气动与机场起降。Windows / macOS / Linux 免费下载。">
+<meta name="keywords" content="AirFight,空战,飞行游戏,狗斗,模块化损伤,Windows,macOS,Linux">
+<title>AirFight 空战 | Slexion</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",system-ui,sans-serif}
+body{
+    background:#050010 url("/pic/cyberbg.png") no-repeat center center fixed;
+    background-size:cover;
+    color:#e0e0e0;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+}
+.blobs{
+    position:fixed;inset:-10%;z-index:0;pointer-events:none;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(0,255,255,0.30), transparent 42%),
+        radial-gradient(circle at 85% 25%, rgba(255,0,255,0.26), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(60,110,255,0.32), transparent 45%),
+        radial-gradient(circle at 90% 80%, rgba(140,60,255,0.24), transparent 40%);
+    filter:blur(22px);
+    animation:blobFloat 16s ease-in-out infinite alternate;
+}
+@keyframes blobFloat{
+    0%{transform:translate(0,0) scale(1);}
+    100%{transform:translate(3%,2%) scale(1.06);}
+}
+.container{
+    max-width:1000px;margin:0 auto;padding:40px 20px 60px;position:relative;z-index:1;
+}
+.glitch{
+    font-size:44px;font-weight:bold;letter-spacing:6px;color:#0ff;text-shadow:0 0 10px #0ff;
+    text-align:center;margin-bottom:10px;
+}
+.glitch-sub{
+    text-align:center;color:#aaa;letter-spacing:3px;margin-bottom:40px;font-size:14px;
+}
+.card{
+    background:rgba(9,9,24,0.62);
+    -webkit-backdrop-filter:blur(18px) saturate(160%) brightness(1.05);
+    backdrop-filter:blur(18px) saturate(160%) brightness(1.05);
+    border:1px solid rgba(255,255,255,0.14);
+    border-left:4px solid #0ff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -1px 0 rgba(0,0,0,0.08), 0 12px 32px rgba(0,0,0,0.40);
+    border-radius:16px;padding:28px;margin:24px 0;position:relative;overflow:hidden;
+}
+.card::after{
+    content:"";position:absolute;top:0;left:0;right:0;height:45%;
+    background:linear-gradient(180deg,rgba(255,255,255,0.09),transparent);
+    pointer-events:none;
+}
+.card > *{position:relative;z-index:1}
+h2{font-size:22px;color:#0ff;margin-bottom:14px;letter-spacing:2px}
+p{color:#c9c9e6;font-size:14px;line-height:1.9}
+ul{margin:10px 0 4px 20px}
+li{color:#c9c9e6;font-size:14px;line-height:1.9;margin:5px 0}
+.hero p{font-size:15px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
+.chip{
+    font-size:12px;color:#8fd;background:rgba(0,229,255,0.07);
+    border:1px solid rgba(0,229,255,0.25);border-radius:999px;padding:3px 12px;
+}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:8px}
+.dl a{
+    display:flex;align-items:center;gap:14px;text-decoration:none;
+    padding:16px 18px;border-radius:14px;
+    background:rgba(0,0,0,0.35);
+    border:1px solid rgba(0,255,255,0.45);
+    color:#0ff;transition:.25s ease;
+    box-shadow:0 0 8px rgba(0,255,255,0.25);
+}
+.dl a:hover{background:rgba(0,255,255,0.10);box-shadow:0 0 20px rgba(0,255,255,0.55);transform:translateY(-2px)}
+.dl i{font-size:26px;width:32px;text-align:center}
+.dl .t{font-weight:bold;font-size:15px}
+.dl .s{font-size:12px;color:#9fb0c0;margin-top:2px}
+.note{
+    margin-top:16px;padding:12px 16px;border-radius:10px;font-size:13px;line-height:1.8;
+    background:rgba(255,190,60,0.07);border:1px solid rgba(255,190,60,0.3);color:#e8c98a;
+}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid rgba(255,255,255,0.12);color:#c9c9e6}
+th{color:#8fd;font-weight:600;font-size:13px}
+kbd{
+    display:inline-block;padding:1px 8px;border-radius:5px;font-size:13px;
+    background:rgba(0,229,255,0.10);border:1px solid rgba(0,229,255,0.35);color:#0ff;
+}
+.back{
+    display:inline-flex;align-items:center;gap:8px;margin-top:8px;
+    color:#8aa;text-decoration:none;font-size:14px;
+}
+.back:hover{color:#0ff}
+@media(max-width:600px){
+    .glitch{font-size:30px;letter-spacing:3px}
+    .card{padding:20px}
+}
+</style>
+</head>
+<body>
+<div class="blobs"></div>
+<div class="container">
+    <h1 class="glitch">AIRFIGHT</h1>
+    <p class="glitch-sub" data-en="WWII dogfight · modular damage · real aerodynamics">二战空战飞行 · 模块化损伤 · 真实气动</p>
+
+    <div class="card hero">
+        <h2 data-en="About">关于这款游戏</h2>
+        <p data-en="AirFight is a WWII dogfight flight game built around a real flight model and modular damage. Take off from the runway, climb on aerodynamics, mix it up with bandits, and come back for an approach and landing — there is no global health bar: a round hits the exact part it strikes.">
+            一款二战题材的空战飞行游戏，核心是真实飞行模型与模块化损伤。从跑道滑跑起飞、按气动规律爬升、与敌机空中缠斗，再回到机场进近接地——没有全局血条，子弹打中哪个部件，就只有那个部件受损。
+        </p>
+        <p style="margin-top:12px" data-en="Two airframes, AB (arcade) and RB (realistic) modes, airfield operations and AA defences.">
+            两架经典战机、AB（街机）与 RB（拟真）两种模式，外加完整的机场起降流程与防空火力。
+        </p>        <div class="meta">
+            <span class="chip">v1.0</span>
+            <span class="chip" data-en="Windows / macOS / Linux">Windows / macOS / Linux</span>
+            <span class="chip" data-en="Single player">单机</span>
+            <span class="chip" data-en="Free">免费</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 data-en="Download">下载</h2>
+        <div class="dl">
+            <a href="https://dl-setup.slexion.com/airfight/play/index.html" target="_blank" rel="noopener">
+                <i class="fa-solid fa-globe"></i>
+                <span>
+                    <span class="t" data-en="Play in browser (no download)">浏览器直接玩（免下载）</span>
+                    <span class="s" data-en="WebGL · 23 MB · served from CDN">WebGL · 23 MB · CDN 直连</span>
+                </span>
+            </a>
+            <a href="https://dl-setup.slexion.com/AirFightInstaller.exe">
+                <i class="fa-solid fa-download"></i>
+                <span>
+                    <span class="t" data-en="Windows installer (recommended)">Windows 安装版（推荐）</span>
+                    <span class="s">79.0 MB · installer · v1.0</span>
+                </span>
+            </a>
+            <a href="https://dl-setup.slexion.com/airfight/AirFight-Windows-x64.zip">
+                <i class="fa-brands fa-windows"></i>
+                <span>
+                    <span class="t" data-en="Windows (x64)">Windows（64 位）</span>
+                    <span class="s">49.4 MB · zip · full game</span>
+                </span>
+            </a>
+            <a href="https://dl-setup.slexion.com/airfight/AirFight-macOS.zip">
+                <i class="fa-brands fa-apple"></i>
+                <span>
+                    <span class="t" data-en="macOS">macOS</span>
+                    <span class="s">68.1 MB · zip · unsigned</span>
+                </span>
+            </a>
+            <a href="https://dl-setup.slexion.com/airfight/AirFight-Linux-x64.zip">
+                <i class="fa-brands fa-linux"></i>
+                <span>
+                    <span class="t" data-en="Linux (x64)">Linux（64 位）</span>
+                    <span class="s">63.0 MB · zip · with run.sh</span>
+                </span>
+            </a>
+        </div>
+        <div class="note" style="margin-top:6px">
+            <strong data-en="Smaller builds">更小的包：</strong>
+            <a href="https://dl-setup.slexion.com/airfight/AirFight-Windows-x64.tar.xz">Windows 33.4 MB</a> ·
+            <a href="https://dl-setup.slexion.com/airfight/AirFight-macOS.tar.xz">macOS 44.5 MB</a> ·
+            <a href="https://dl-setup.slexion.com/airfight/AirFight-Linux-x64.tar.xz">Linux 41.1 MB</a>
+            <span data-en="(.tar.xz — about 35% smaller than the zips. Unpack with tar -xJf, built into Windows 10+, macOS and Linux.)">（.tar.xz，比 zip 小约 35%；用 <code>tar -xJf</code> 解压，Windows 10+ / macOS / Linux 均自带）</span>
+        </div>
+        <div class="note">
+            <strong>Windows：</strong><span data-en="Run the installer.">直接双击安装器。</span><br>
+            <strong data-en="Windows / Linux portable">免安装版：</strong><span data-en="Unzip the whole folder — the data directory must stay next to the executable.">整个文件夹一起解压，数据目录必须和可执行文件放在一起。</span><br>
+            <strong>Linux：</strong><span data-en="Run ./run.sh (it re-applies the executable bit and pins SDL to XWayland; set AIRFIGHT_RENDERER=gl or vulkan to pick a graphics API).">运行 <code>./run.sh</code>（会补上执行权限并将 SDL 固定到 XWayland；用 <code>AIRFIGHT_RENDERER=gl</code> / <code>vulkan</code> 切换渲染 API）。</span><br>
+            <strong>macOS：</strong><span data-en="Unzip and run — the bundle carries its own executable bit. If Gatekeeper still blocks it (unsigned build), right-click the app and choose Open.">解压即可运行（包内已带执行权限）；若仍被系统拦下，右键点应用 →「打开」（未做苹果签名）。</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 data-en="Features">玩法要点</h2>
+        <ul>
+            <li data-en="Modular damage: wings, engine and fuel tank are damaged separately — no global HP bar.">模块化损伤：机翼、发动机、油箱各算各的，没有全局血条。</li>
+            <li data-en="Real aerodynamics: lift, drag and rotate speed follow altitude, temperature and airframe condition.">真实气动：升力、阻力、抬轮速度随高度气温与机体状态实时变化。</li>
+            <li data-en="AB &amp; RB modes: mouse-aim arcade or realistic manual controls.">AB / RB 两种模式：街机鼠标驾驶，或拟真手动操作。</li>
+            <li data-en="Full airfield ops: taxi steering, rotation, approach and landing, plus live AA guns.">完整机场流程：滑跑转向、抬轮、进近接地，还有会开火的防空炮。</li>
+            <li data-en="Two airframes: P-40 and Bf 109, each with its own handling.">两架战机：P-40 与 Bf 109，各有自己的手感与特性。</li>
+            <li data-en="AI with mid-air avoidance — no more mindless head-on collisions.">会避撞的 AI 对手，近距离缠斗不再无脑互撞。</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2 data-en="Controls">操作</h2>
+        <table>
+            <tr><th data-en="Key">按键</th><th data-en="Action">作用</th></tr>
+            <tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td><td data-en="Pitch / roll">俯仰 / 滚转</td></tr>
+            <tr><td><kbd>Q</kbd><kbd>E</kbd></td><td data-en="Rudder">方向舵</td></tr>
+            <tr><td><kbd>鼠标</kbd></td><td data-en="Aim ring (flight target)">瞄准环（驾驶目标）</td></tr>
+            <tr><td><kbd>左键</kbd></td><td data-en="Fire guns">机炮开火</td></tr>
+            <tr><td><kbd>Shift</kbd></td><td data-en="Throttle / WEP">油门 / WEP</td></tr>
+            <tr><td><kbd>G</kbd></td><td data-en="Landing gear">起落架</td></tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2 data-en="System requirements">系统要求</h2>
+        <table>
+            <tr><th data-en="Item">项目</th><th data-en="Requirement">要求</th></tr>
+            <tr><td data-en="OS">系统</td><td data-en="Windows 10 / 11 · macOS 11+ · mainstream Linux x64">Windows 10 / 11 · macOS 11+ · 主流 Linux x64</td></tr>
+            <tr><td data-en="GPU">显卡</td><td data-en="Vulkan or OpenGL 4.5 capable GPU">支持 Vulkan 或 OpenGL 4.5 的独显 / 集显</td></tr>
+            <tr><td data-en="Input">输入</td><td data-en="Keyboard + mouse">键盘 + 鼠标</td></tr>
+            <tr><td data-en="Network">网络</td><td data-en="Single player, no network needed">单机，不需要联网</td></tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2 data-en="FAQ">常见问题</h2>
+        <ul>
+            <li><strong data-en="When can I rotate?">什么时候能拉杆起飞？</strong> —— <span data-en="Rotation speed is solved from aerodynamics in real time, not a fixed 165 km/h — altitude, temperature and wing damage all change it.">抬轮速度由气动实时反解，不是固定的 165 km/h——高度、气温、机翼损伤都会改变它。</span></li>
+            <li><strong data-en="Why is top speed lower near the ground?">为什么贴地飞顶速比高空低？</strong> —— <span data-en="Air density drops with altitude, so low-level drag is higher. This is intentional.">空气密度随高度递减，低空阻力更大，这是有意为之。</span></li>
+            <li><strong data-en="Where is the cross in the lead ring?">前量圈里的十字呢？</strong> —— <span data-en="Removed — the circle itself is the mark. The reticle stays welded to the nose and never snaps to the lead ring.">去掉了，圆圈本身就是标记；准星始终跟着机头，不会吸附到前量圈。</span></li>
+            <li><strong data-en="Do AA guns have a blind spot?">防空炮有盲区吗？</strong> —— <span data-en="Yes — inside 30 m they will not fire, so very low, close passes can slip through.">有，30 米以内不会开火，低空贴脸扫射可以躲掉。</span></li>
+        </ul>
+    </div>
+
+    <a class="back" href="/products"><i class="fa-solid fa-arrow-left"></i><span data-en="Back to products">返回产品中心</span></a>
+</div>
+<script src="/navbar.js"></script>
+<script src="/i18n.js"></script>
+<script src="/account.js?v=20260925.1"></script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Slexion 产品中心 - 浏览器、空战游戏、桌面时钟、运行库合集、实用工具等，安全下载与详细介绍。">
+<title>产品中心 | Slexion</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",system-ui,sans-serif}
+body{
+    background:#050010 url("/pic/cyberbg.png") no-repeat center center fixed;
+    background-size:cover;
+    color:#e0e0e0;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+}
+/* Liquid Glass 背景彩色光晕 */
+.blobs{
+    position:fixed;inset:-10%;z-index:0;pointer-events:none;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(0,255,255,0.30), transparent 42%),
+        radial-gradient(circle at 85% 25%, rgba(255,0,255,0.26), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(60,110,255,0.32), transparent 45%),
+        radial-gradient(circle at 90% 80%, rgba(140,60,255,0.24), transparent 40%);
+    filter:blur(22px);
+    animation:blobFloat 16s ease-in-out infinite alternate;
+}
+@keyframes blobFloat{
+    0%{transform:translate(0,0) scale(1);}
+    100%{transform:translate(3%,2%) scale(1.06);}
+}
+.container{
+    max-width:1000px;margin:0 auto;padding:40px 20px 60px;position:relative;z-index:1;
+}
+.glitch{
+    font-size:44px;font-weight:bold;letter-spacing:6px;color:#0ff;text-shadow:0 0 10px #0ff;
+    text-align:center;margin-bottom:10px;
+}
+.glitch-sub{
+    text-align:center;color:#aaa;letter-spacing:3px;margin-bottom:50px;font-size:14px;
+}
+/* ===== Liquid Glass 产品卡片 ===== */
+.product-card{
+    background:rgba(255,255,255,0.05);
+    -webkit-backdrop-filter:blur(18px) saturate(180%) brightness(1.12);
+    backdrop-filter:blur(18px) saturate(180%) brightness(1.12);
+    border:1px solid rgba(255,255,255,0.14);
+    border-left:4px solid #0ff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -1px 0 rgba(0,0,0,0.08), 0 12px 32px rgba(0,0,0,0.40);
+    border-radius:16px;
+    padding:28px;
+    margin:24px 0;
+    position:relative;
+    overflow:hidden;
+    transition:border-color .3s ease, box-shadow .3s ease, transform .3s ease;
+}
+.product-card::after{
+    content:"";position:absolute;top:0;left:0;right:0;height:45%;
+    background:linear-gradient(180deg,rgba(255,255,255,0.09),transparent);
+    pointer-events:none;
+}
+.product-card:hover{
+    border-color:rgba(0,229,255,0.45);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.32), 0 0 26px rgba(0,229,255,0.18), 0 12px 32px rgba(0,0,0,0.40);
+    transform:translateY(-3px);
+}
+.p-head{
+    display:flex;align-items:center;gap:16px;margin-bottom:14px;
+}
+.p-icon{
+    width:54px;height:54px;flex:none;
+    display:flex;align-items:center;justify-content:center;
+    font-size:26px;color:#0ff;
+    background:rgba(0,229,255,0.08);
+    border:1px solid rgba(0,229,255,0.35);
+    border-radius:14px;
+    box-shadow:0 0 14px rgba(0,229,255,0.15);
+}
+.p-name{font-size:24px;color:#0ff;font-weight:bold}
+.p-tag{font-size:12px;color:#9aa;letter-spacing:1px;margin-top:3px}
+.p-meta{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 16px}
+.p-chip{
+    font-size:12px;color:#8fd;
+    background:rgba(0,229,255,0.07);
+    border:1px solid rgba(0,229,255,0.25);
+    border-radius:999px;padding:3px 12px;
+}
+.p-readme{
+    color:#bbbbdd;font-size:14px;line-height:1.75;
+    border-top:1px solid rgba(255,255,255,0.10);
+    padding-top:14px;
+}
+.p-readme ul{margin:8px 0 4px 18px}
+.p-readme li{margin:4px 0}
+.p-actions{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.p-btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 22px;border-radius:12px;text-decoration:none;
+    font-weight:bold;font-size:14px;cursor:pointer;border:none;
+    background:rgba(0,0,0,0.35);
+    border:1px solid rgba(0,255,255,0.5);
+    color:#0ff;
+    transition:0.25s ease;
+    box-shadow:0 0 8px rgba(0,255,255,0.4);
+}
+.p-btn:hover{background:rgba(0,255,255,0.12);box-shadow:0 0 18px rgba(0,255,255,0.7)}
+.p-btn.ghost{border-color:rgba(255,255,255,0.3);color:#dde;box-shadow:none;background:rgba(255,255,255,0.04)}
+.p-btn.ghost:hover{border-color:rgba(0,229,255,0.5);color:#0ff;background:rgba(0,229,255,0.08)}
+.p-size{font-size:12px;color:#778;align-self:center}
+</style>
+</head>
+<body>
+<div class="blobs"></div>
+<div class="container">
+    <h1 class="glitch">SLEXION PRODUCTS</h1>
+    <p class="glitch-sub" data-en="Crafted applications, free to download">精心打造的应用程序 · 免费下载</p>
+
+        <!-- CyberCheese -->
+    <div class="product-card">
+        <div class="p-head">
+            <div class="p-icon"><i class="fa-solid fa-cheese"></i></div>
+            <div>
+                <div class="p-name">CyberCheese <span style="font-size:14px;color:#f0f">赛博奶酪</span></div>
+                <div class="p-tag" data-en="1 cat vs 4 mice · 3D asymmetric chase · Cyberpunk">1 只猫 vs 4 只老鼠 · 3D 非对称追逃</div>
+            </div>
+        </div>
+        <div class="p-meta">
+            <span class="p-chip">Windows / macOS / Linux</span>
+            <span class="p-chip">v2026.10.31</span>
+            <span class="p-chip" data-en="Online multiplayer">支持联机</span>
+            <span class="p-chip" data-en="Free">免费</span>
+        </div>
+        <div class="p-readme">
+            <p data-en="Deep inside a server room at midnight, one cyber-augmented cat guards four modified mice. Push five cheese wedges into the wall holes, smash the rift and escape — or get caught and strapped to a rocket.">深夜的地下机房里，一只被赛博改造的猫守着四只同样被改造过的老鼠。老鼠要把 5 块奶酪推进墙上的老鼠洞、砸开墙缝逃出去；猫要把它们打到、扛起来、绑上火箭送走。</p>
+            <ul>
+                <li data-en="Asymmetric: one cat against four mice, different abilities and win conditions">非对称对抗：猫与鼠能力、胜利条件完全不同</li>
+                <li data-en="Cheese, mouse holes, destructible rift, rockets, traps, items — full ruleset">奶酪 / 鼠洞 / 墙缝 / 火箭 / 夹子 / 道具，完整规则</li>
+                <li data-en="Solo drill with AI, plus online rooms with host controls">单机演习（AI 补位）＋ 联机房间（房主可踢人、改角色）</li>
+                <li data-en="Authoritative server — hits, damage and movement are decided server-side">权威服务端判定，改本地文件无效</li>
+            </ul>
+        </div>
+        <div class="p-actions">
+            <a class="p-btn" href="/cybercheese"><i class="fa-solid fa-circle-info"></i><span data-en="Details &amp; download">详情与下载</span></a>
+            <a class="p-btn ghost" href="/cybercheese/play/"><i class="fa-solid fa-globe"></i><span data-en="Play in browser">浏览器试玩</span></a>
+        </div>
+    </div>
+
+    <!-- AirFight -->
+    <div class="product-card">
+        <div class="p-head">
+            <div class="p-icon"><i class="fa-solid fa-jet-fighter"></i></div>
+            <div>
+                <div class="p-name">AirFight</div>
+                <div class="p-tag" data-en="WWII dogfight flight game · modular damage">二战空战飞行游戏 · 模块化损伤</div>
+            </div>
+        </div>
+        <div class="p-meta">
+            <span class="p-chip">Windows</span>
+            <span class="p-chip" data-en="Installer · 79.0 MB">安装包 · 79.0 MB</span>
+            <span class="p-chip" data-en="Free">免费</span>
+        </div>
+        <div class="p-readme">
+            <p data-en="A WWII dogfight flight game with a real flight model and modular damage. Take off from the runway, fight, and land back — there is no global health bar, damage goes exactly where the bullet hits.">一款二战题材的空战飞行游戏：从跑道滑跑起飞、真实气动爬升、空中缠斗，再回到机场进近降落。没有全局血条——子弹打在哪里，损伤就出现在哪里。</p>
+            <ul>
+                <li data-en="Real aerodynamics: lift, drag and rotate speed follow altitude and aircraft condition">真实气动：升力、阻力与抬轮速度随高度和机体状态实时变化</li>
+                <li data-en="Modular damage: wings / engine / fuel tank damaged separately, no global HP bar">模块化损伤：机翼 / 发动机 / 油箱分部位受损，没有全局血条</li>
+                <li data-en="AB &amp; RB modes: mouse-aim arcade or realistic controls">AB / RB 两种模式：街机鼠标驾驶或拟真操作</li>
+                <li data-en="Full airfield ops: taxi steering, takeoff roll, approach &amp; landing, AA guns">完整机场流程：滑跑转向、起飞拉杆、进近接地与防空炮火</li>
+            </ul>
+        </div>
+        <div class="p-actions">
+            <a class="p-btn" href="/airfight.html"><i class="fa-solid fa-circle-info"></i><span data-en="Details &amp; download">详情与下载</span></a>
+            <a class="p-btn ghost" href="https://dl-setup.slexion.com/airfight/play/index.html" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i><span data-en="Play in browser">浏览器试玩</span></a>
+        </div>
+    </div>
+
+    <!-- Slexion Browser -->
+    <div class="product-card">
+        <div class="p-head">
+            <div class="p-icon"><i class="fa-solid fa-globe"></i></div>
+            <div>
+                <div class="p-name">Slexion Browser</div>
+                <div class="p-tag" data-en="Lightweight browser based on Chromium">基于 Chromium 的轻量级浏览器</div>
+            </div>
+        </div>
+        <div class="p-meta">
+            <span class="p-chip" data-en="Windows / Linux x64">Windows / Linux x64</span>
+            <span class="p-chip" data-en="Chromium 159">Chromium 159</span>
+            <span class="p-chip" data-en="Free">免费</span>
+        </div>
+        <div class="p-readme">
+            <p data-en="A lightweight browser based on the Chromium 159 engine — fast rendering, stable compatibility with modern web pages, and a clean, unbloated UI.">基于 Chromium 159 内核的轻量级浏览器：高速渲染、稳定兼容现代网页，界面干净不臃肿。</p>
+            <ul>
+                <li data-en="Chromium 159 engine — fully compatible with modern web standards">Chromium 159 内核，完整兼容现代网页标准</li>
+                <li data-en="Clean experience, no bundled junk">体验干净，无捆绑</li>
+                <li data-en="Windows installer and Linux x64 deb package">提供 Windows 安装版与 Linux x64 deb 安装包</li>
+            </ul>
+        </div>
+        <div class="p-actions">
+            <a class="p-btn" href="/slexionbrowser.html"><i class="fa-solid fa-circle-info"></i><span data-en="Details &amp; download">详情与下载</span></a>
+        </div>
+    </div>
+
+    <!-- Spacefight -->
+    <div class="product-card">
+        <div class="p-head">
+            <div class="p-icon"><i class="fa-solid fa-rocket"></i></div>
+            <div>
+                <div class="p-name">Spacefight <span style="font-size:14px;color:#8fd">星空大战</span></div>
+                <div class="p-tag" data-en="Single-player space PVE combat · neon starfield">单机太空 PVE 对战 · 霓虹星空</div>
+            </div>
+        </div>
+        <div class="p-meta">
+            <span class="p-chip">Windows</span>
+            <span class="p-chip" data-en="v1.0 · 40.7 MB">v1.0 · 40.7 MB</span>
+            <span class="p-chip" data-en="Free">免费</span>
+        </div>
+        <div class="p-readme">
+            <p data-en="A single-player space PVE combat game. Pilot a neon fighter deep in the starfield, hold your formation against wave after wave of enemy ships, and see how long you can last.">纯单机的太空 PVE 对战游戏：驾驶霓虹战机深入星空，迎击一波接一波的敌机编队，走位、开火、坚持到最后一刻。</p>
+            <ul>
+                <li data-en="Pure offline PVE — download, unzip and play, no account or network required">纯单机 PVE，下载解压即玩，无需账号与联网</li>
+                <li data-en="Neon cyberpunk starfield with stars, nebulae and planets">霓虹赛博星空：星点、星云与行星背景</li>
+                <li data-en="Escalating difficulty — enemies get faster and denser over time">难度随时间递增，敌机越来越快、越来越密</li>
+            </ul>
+        </div>
+        <div class="p-actions">
+            <a class="p-btn" href="/spacefight.html"><i class="fa-solid fa-circle-info"></i><span data-en="Details &amp; download">详情与下载</span></a>
+            <a class="p-btn ghost" href="https://dl-setup.slexion.com/spacefight/play/index.html" target="_blank" rel="noopener"><i class="fa-solid fa-globe"></i><span data-en="Play in browser">浏览器试玩</span></a>
+        </div>
+    </div>
+
+<!-- macOSClock -->
+    <div class="product-card" data-en-title="">
+        <div class="p-head">
+            <div class="p-icon"><i class="fa-regular fa-clock"></i></div>
+            <div>
+                <div class="p-name">macOSClock</div>
+                <div class="p-tag" data-en="macOS-style desktop clock for Windows">Windows 上的 macOS 风格桌面时钟</div>
+            </div>
+        </div>
+        <div class="p-meta">
+            <span class="p-chip">Windows</span>
+            <span class="p-chip" data-en="Lightweight · 290 KB">轻量 · 290 KB</span>
+            <span class="p-chip" data-en="Open Source">开源</span>
+        </div>
+        <div class="p-readme">
+            <p data-en="A desktop clock application that recreates the elegant clock experience of macOS on Windows. Minimal, refined, and stays out of your way.">一款在 Windows 上还原 macOS 时钟体验的桌面应用。极简、精致、不占资源，让 Windows 桌面多一分 Apple 的优雅。</p>
+            <ul>
+                <li data-en="macOS-style interface design and animations">macOS 风格的界面设计与动画</li>
+                <li data-en="Tiny download under 300 KB — requires the .NET 10 Desktop Runtime">下载不到 300 KB，需预装 .NET 10 桌面运行时</li>
+                <li data-en="Also available as an online web version">同时提供在线网页版，无需下载即可体验</li>
+            </ul>
+        </div>
+        <div class="p-actions">
+            <a class="p-btn" href="https://dl-setup.slexion.com/msi/macOSClock.exe"><i class="fa-solid fa-download"></i><span data-en="Download for Windows">下载 Windows 版</span></a>
+            <a class="p-btn ghost" href="/clock"><i class="fa-solid fa-globe"></i><span data-en="Try online version">在线版体验</span></a>
+            <a class="p-btn ghost" href="https://github.com/SlexionEX/macOSClock" target="_blank"><i class="fa-brands fa-github"></i><span>GitHub</span></a>
+        </div>
+    </div>
+
+    <!-- FullWinRT -->
+    <div class="product-card">
+        <div class="p-head">
+            <div class="p-icon"><i class="fa-brands fa-windows"></i></div>
+            <div>
+                <div class="p-name">FullWinRT</div>
+                <div class="p-tag" data-en="All-in-one Microsoft runtime installer">微软运行时合集安装器</div>
+            </div>
+        </div>
+        <div class="p-meta">
+            <span class="p-chip">Windows</span>
+            <span class="p-chip" data-en="Installer · 24.7 MB">安装器 · 24.7 MB</span>
+            <span class="p-chip" data-en="Open Source">开源</span>
+        </div>
+        <div class="p-readme">
+            <p data-en="A one-click installer that installs the full collection of Microsoft runtimes — no more hunting for redistributables one by one.">一键安装全部微软运行时环境——再也不用为了装一个软件满网找 VC++ 运行库了。</p>
+            <ul>
+                <li data-en="Installs the complete Microsoft runtime collection (VC++ / .NET etc.)">安装完整微软运行时合集（VC++ / .NET 等）</li>
+                <li data-en="One click, fully automatic, no manual work">一键全自动，无需手动操作</li>
+                <li data-en="Solves 'missing MSVCP140.dll' and similar errors once and for all">彻底解决「缺少 MSVCP140.dll」等报错</li>
+            </ul>
+        </div>
+        <div class="p-actions">
+            <a class="p-btn" href="https://dl-setup.slexion.com/msi/FullWinRT.exe"><i class="fa-solid fa-download"></i><span data-en="Download">下载</span></a>
+            <a class="p-btn ghost" href="https://github.com/SlexionEX/FullWinRT" target="_blank"><i class="fa-brands fa-github"></i><span>GitHub</span></a>
+        </div>
+    </div>
+
+    <!-- Slexion Tools -->
+    <div class="product-card">
+        <div class="p-head">
+            <div class="p-icon"><i class="fa-solid fa-toolbox"></i></div>
+            <div>
+                <div class="p-name">Slexion Tools <span style="font-size:14px;color:#8fd">ST 0.3.0</span></div>
+                <div class="p-tag" data-en="All-in-one handy utilities toolbox">整合了实用工具的工具盒子</div>
+            </div>
+        </div>
+        <div class="p-meta">
+            <span class="p-chip">Windows x64</span>
+            <span class="p-chip" data-en="Installer · 52.3 MB">安装包 · 52.3 MB</span>
+            <span class="p-chip" data-en="Free">免费</span>
+        </div>
+        <div class="p-readme">
+            <p data-en="An all-in-one toolbox integrating practical utilities — install once, get a whole set of handy tools.">Slexion 出品的一站式工具合集，安装一个程序，获得一整盒实用工具。日常效率、系统辅助，一个盒子全搞定。</p>
+            <ul>
+                <li data-en="One installer, a full collection of utilities">一个安装包，整合多种实用功能</li>
+                <li data-en="Continuous updates — currently v0.3.0">持续更新，当前版本 0.3.0</li>
+                <li data-en="Lightweight and clean, no bundled junk">轻量干净，无捆绑</li>
+            </ul>
+        </div>
+        <div class="p-actions">
+            <a class="p-btn" href="https://dl-setup.slexion.com/slexiontools/SlexionTools_0.3.0_x64_Setup.exe"><i class="fa-solid fa-download"></i><span data-en="Download ST 0.3.0 (x64)">下载 ST 0.3.0 (x64)</span></a>
+        </div>
+    </div>
+
+    <!-- ConsolePauser -->
+    <div class="product-card">
+        <div class="p-head">
+            <div class="p-icon"><i class="fa-solid fa-terminal"></i></div>
+            <div>
+                <div class="p-name">ConsolePauser</div>
+                <div class="p-tag" data-en="Keep console windows open after programs exit">控制台暂停工具，程序退出后窗口不闪退</div>
+            </div>
+        </div>
+        <div class="p-meta">
+            <span class="p-chip">Windows</span>
+            <span class="p-chip" data-en="Lightweight · 142 KB">轻量级 · 142 KB</span>
+            <span class="p-chip" data-en="Open Source">开源</span>
+        </div>
+        <div class="p-readme">
+            <p data-en="A tiny tool that keeps the console window open after your program exits, so you can actually read the output.">一个小工具：程序运行结束后控制台窗口不再一闪而过，输出内容看得清清楚楚。</p>
+            <ul>
+                <li data-en="Pauses console after exit — never lose your program output again">程序退出后暂停控制台，输出不再丢失</li>
+                <li data-en="Tiny: only ~140 KB, zero dependencies">极小：仅约 140 KB，零依赖</li>
+                <li data-en="Perfect companion for Dev-C++ / IDE-less workflows">Dev-C++ 等无终端 IDE 的最佳搭档</li>
+            </ul>
+        </div>
+        <div class="p-actions">
+            <a class="p-btn" href="https://dl-setup.slexion.com/msi/consolepauser.exe"><i class="fa-solid fa-download"></i><span data-en="Download">下载</span></a>
+            <a class="p-btn ghost" href="https://github.com/SlexionEX/ConsolePauser" target="_blank"><i class="fa-brands fa-github"></i><span>GitHub</span></a>
+        </div>
+    </div>
+</div>
+<script src="/navbar.js"></script>
+<script src="/i18n.js"></script>
+<script src="/account.js?v=20260925.1"></script>
+</body>
+</html>

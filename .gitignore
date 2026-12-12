@@ -1,0 +1,30 @@
+# ---------------------------------------------------------------------------
+#  SlxBrw - Git ignore rules
+# ---------------------------------------------------------------------------
+
+# Python
+__pycache__/
+*.pyc
+
+# Build / packaging output
+build/
+dist/
+out/
+*.exe
+*.blob
+*.o
+*.obj
+sfx_res.o
+
+# Chromium build leftovers (the rebrand pipeline writes into a checkout)
+*.pak
+*.grd.bak
+*.xtb.bak
+
+# Editor / OS
+.vscode/
+.idea/
+.vs/
+*.swp
+Thumbs.db
+desktop.ini

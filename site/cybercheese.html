@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="赛博奶酪 CyberCheese — 1 只猫 vs 4 只老鼠的 3D 非对称追逃游戏。Windows / macOS / Linux 免费下载，支持联机，也可直接在浏览器里玩。">
+<meta name="keywords" content="CyberCheese,赛博奶酪,非对称竞技,追逃游戏,联机游戏,Windows,macOS,Linux,WebGL">
+<title>赛博奶酪 CyberCheese | Slexion</title>
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",system-ui,sans-serif}
+body{
+    background:#050010 url("/pic/cyberbg.png") no-repeat center center fixed;
+    background-size:cover;
+    color:#e0e0e0;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+}
+.blobs{
+    position:fixed;inset:-10%;z-index:0;pointer-events:none;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(0,255,255,0.30), transparent 42%),
+        radial-gradient(circle at 85% 25%, rgba(255,0,255,0.26), transparent 42%),
+        radial-gradient(circle at 50% 85%, rgba(60,110,255,0.32), transparent 45%),
+        radial-gradient(circle at 90% 80%, rgba(140,60,255,0.24), transparent 40%);
+    filter:blur(22px);
+    animation:blobFloat 16s ease-in-out infinite alternate;
+}
+@keyframes blobFloat{
+    0%{transform:translate(0,0) scale(1);}
+    100%{transform:translate(3%,2%) scale(1.06);}
+}
+.container{
+    max-width:1000px;margin:0 auto;padding:40px 20px 60px;position:relative;z-index:1;
+}
+.glitch{
+    font-size:44px;font-weight:bold;letter-spacing:6px;color:#0ff;text-shadow:0 0 10px #0ff;
+    text-align:center;margin-bottom:10px;
+}
+.glitch-sub{
+    text-align:center;color:#aaa;letter-spacing:3px;margin-bottom:40px;font-size:14px;
+}
+.card{
+    background:rgba(9,9,24,0.62);
+    -webkit-backdrop-filter:blur(18px) saturate(160%) brightness(1.05);
+    backdrop-filter:blur(18px) saturate(160%) brightness(1.05);
+    border:1px solid rgba(255,255,255,0.14);
+    border-left:4px solid #0ff;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,0.28), inset 0 -1px 0 rgba(0,0,0,0.08), 0 12px 32px rgba(0,0,0,0.40);
+    border-radius:16px;padding:28px;margin:24px 0;position:relative;overflow:hidden;
+}
+.card::after{
+    content:"";position:absolute;top:0;left:0;right:0;height:45%;
+    background:linear-gradient(180deg,rgba(255,255,255,0.09),transparent);
+    pointer-events:none;
+}
+.card > *{position:relative;z-index:1}
+h2{font-size:22px;color:#0ff;margin-bottom:14px;letter-spacing:2px}
+p{color:#c9c9e6;font-size:14px;line-height:1.9}
+ul{margin:10px 0 4px 20px}
+li{color:#c9c9e6;font-size:14px;line-height:1.9;margin:5px 0}
+.hero p{font-size:15px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 4px}
+.chip{
+    font-size:12px;color:#8fd;background:rgba(0,229,255,0.07);
+    border:1px solid rgba(0,229,255,0.25);border-radius:999px;padding:3px 12px;
+}
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:8px}
+.dl a{
+    display:flex;align-items:center;gap:14px;text-decoration:none;
+    padding:16px 18px;border-radius:14px;
+    background:rgba(0,0,0,0.35);
+    border:1px solid rgba(0,255,255,0.45);
+    color:#0ff;transition:.25s ease;
+    box-shadow:0 0 8px rgba(0,255,255,0.25);
+}
+.dl a:hover{background:rgba(0,255,255,0.10);box-shadow:0 0 20px rgba(0,255,255,0.55);transform:translateY(-2px)}
+.dl i{font-size:26px;width:32px;text-align:center}
+.dl .t{font-weight:bold;font-size:15px}
+.dl .s{font-size:12px;color:#9fb0c0;margin-top:2px}
+.note{
+    margin-top:16px;padding:12px 16px;border-radius:10px;font-size:13px;line-height:1.8;
+    background:rgba(255,190,60,0.07);border:1px solid rgba(255,190,60,0.3);color:#e8c98a;
+}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid rgba(255,255,255,0.12);color:#c9c9e6}
+th{color:#8fd;font-weight:600;font-size:13px}
+kbd{
+    display:inline-block;padding:1px 8px;border-radius:5px;font-size:13px;
+    background:rgba(0,229,255,0.10);border:1px solid rgba(0,229,255,0.35);color:#0ff;
+}
+.back{
+    display:inline-flex;align-items:center;gap:8px;margin-top:8px;
+    color:#8aa;text-decoration:none;font-size:14px;
+}
+.back:hover{color:#0ff}
+@media(max-width:600px){
+    .glitch{font-size:30px;letter-spacing:3px}
+    .card{padding:20px}
+}
+</style>
+</head>
+<body>
+<div class="blobs"></div>
+<div class="container">
+    <h1 class="glitch">CYBERCHEESE</h1>
+    <p class="glitch-sub" data-en="1 cat vs 4 mice · 3D asymmetric chase · Cyberpunk">赛博奶酪 · 1 只猫 vs 4 只老鼠 · 3D 非对称追逃</p>
+
+    <div class="card hero">
+        <h2 data-en="About">关于这款游戏</h2>
+        <p data-en="Deep inside a server room at midnight, one cyber-augmented cat guards four equally modified mice. The mice must push five wedges of cheese into the holes in the wall, smash the wall rift and escape. The cat must knock them down, carry them and strap them to rockets.">
+            深夜的地下机房里，一只被赛博改造的猫，守着四只同样被改造过的老鼠。
+            老鼠要把 5 块奶酪推进墙上的老鼠洞，砸开墙缝逃出去；
+            猫要把它们打到、扛起来、绑上火箭送走。
+        </p>
+        <p style="margin-top:12px" data-en="Whoever reaches their win condition first wins."><strong>谁先达成条件，谁赢。</strong></p>
+        <div class="meta">
+            <span class="chip">v1.0</span>
+            <span class="chip" data-en="Windows / macOS / Linux">Windows / macOS / Linux</span>
+            <span class="chip" data-en="Online multiplayer">支持联机</span>
+            <span class="chip" data-en="Free">免费</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 data-en="Download">下载</h2>
+        <div class="dl">
+            <a href="https://dl-setup.slexion.com/cybercheese/CyberCheeseSetup.exe">
+                <i class="fa-solid fa-download"></i>
+                <span>
+                    <span class="t" data-en="Windows installer (recommended)">Windows 安装版（推荐）</span>
+                    <span class="s" data-en="4.6 MB installer + 25.1 MB content">4.6 MB 安装程序 + 25.1 MB 内容</span>
+                </span>
+            </a>
+            <a href="https://dl-setup.slexion.com/cybercheese/CyberCheese-Windows-x64.zip">
+                <i class="fa-brands fa-windows"></i>
+                <span>
+                    <span class="t" data-en="Windows (x64)">Windows（64 位）</span>
+                    <span class="s">97.5 MB · zip · v1.0.0</span>
+                </span>
+            </a>
+            <a href="https://dl-setup.slexion.com/cybercheese/CyberCheese-macOS.zip">
+                <i class="fa-brands fa-apple"></i>
+                <span>
+                    <span class="t" data-en="macOS">macOS</span>
+                    <span class="s">— · zip · v1.0.0</span>
+                </span>
+            </a>
+            <a href="https://dl-setup.slexion.com/cybercheese/CyberCheeseSetup-linux.run">
+                <i class="fa-brands fa-linux"></i>
+                <span>
+                    <span class="t" data-en="Linux installer (recommended)">Linux 安装版（推荐）</span>
+                    <span class="s" data-en="47.7 KB installer + 32.3 MB content">47.7 KB 安装脚本 + 32.3 MB 内容</span>
+                </span>
+            </a>
+            <a href="https://dl-setup.slexion.com/cybercheese/CyberCheese-Linux-x64.zip">
+                <i class="fa-brands fa-linux"></i>
+                <span>
+                    <span class="t" data-en="Linux (x64)">Linux（64 位）</span>
+                    <span class="s">105.3 MB · zip · v1.0.0</span>
+                </span>
+            </a>
+            <a href="/cybercheese/play/">
+                <i class="fa-solid fa-globe"></i>
+                <span>
+                    <span class="t" data-en="Play in browser">浏览器直接玩</span>
+                    <span class="s" data-en="No install · single player only">无需下载 · 仅单机</span>
+                </span>
+            </a>
+        </div>
+        <div class="note">
+            <strong data-en="Installers (recommended)">安装版（推荐）</strong> ——
+            <span data-en="Windows: run the setup exe. Linux: chmod +x CyberCheeseSetup-linux.run &amp;&amp; ./CyberCheeseSetup-linux.run (needs python3). Both download the game package at install time.">Windows 直接双击安装器；Linux 先 <code>chmod +x CyberCheeseSetup-linux.run</code> 再运行（需要 python3，各发行版基本都自带）。两者的游戏包都是安装时现下的，所以安装过程需要联网。</span><br>
+            <strong data-en="Windows / Linux: unzip the whole folder.">免安装版：整个文件夹一起解压</strong> ——
+            <span data-en="the exe alone will not run; the data folder must stay next to it.">只拿 exe 出去是跑不起来的，旁边的数据目录必须一起带着。</span><br>
+            <strong>macOS：</strong>
+            <span data-en="unzip, then right-click the app and choose Open if Gatekeeper blocks it (the build is not signed with an Apple developer certificate).">解压后首次打开若被系统拦下，右键点应用 →「打开」即可（未做苹果签名）。</span><br>
+            <strong data-en="Online play">联机</strong>：
+            <span data-en="needs a Slexion account and UDP outbound (lobby 7788, rooms from 7790).">需要 Slexion 账号，且允许 UDP 出站（大厅 7788，房间 7790 起）。</span>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 data-en="Features">玩法要点</h2>
+        <ul>
+            <li data-en="Asymmetric: one cat against four mice, different abilities and win conditions.">非对称对抗：一只猫对四只鼠，两边能力与胜利条件完全不同。</li>
+            <li data-en="5 cheese wedges, mouse holes on the walls, a destructible rift, rockets, traps, items.">5 块奶酪、墙上的老鼠洞、可砸开的墙缝，外加火箭、老鼠夹、冰块、隐身饮料等道具。</li>
+            <li data-en="Solo drill with AI filling empty seats; online rooms with host controls (kick / change role).">单机演习（空位由 AI 补上），联机大厅可建房、踢人、改角色。</li>
+            <li data-en="Authoritative server: hit detection, health and movement are all decided server-side.">权威服务端判定：命中、伤害、位移都由服务器算，改本地文件没用。</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h2 data-en="Controls">操作</h2>
+        <table>
+            <tr><th data-en="Key">按键</th><th data-en="Action">作用</th></tr>
+            <tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td><td data-en="Move">移动</td></tr>
+            <tr><td><kbd>Space</kbd></td><td data-en="Jump">跳跃</td></tr>
+            <tr><td><kbd>E</kbd></td><td data-en="Interact: pick up / push cheese / call elevator / rescue">交互：拾取 / 推奶酪 / 呼叫电梯 / 救援</td></tr>
+            <tr><td><kbd>Q</kbd></td><td data-en="Use held item">使用手持道具</td></tr>
+            <tr><td><kbd>F</kbd></td><td data-en="Drink">饮用</td></tr>
+            <tr><td><kbd>R</kbd></td><td data-en="Struggle when tied to a rocket">被绑火箭时挣扎</td></tr>
+            <tr><td><kbd>Tab</kbd></td><td data-en="Switch controlled character (single player only)">切换操控角色（仅单机）</td></tr>
+            <tr><td><kbd>F2</kbd></td><td data-en="Show FPS / render resolution">显示帧率与渲染分辨率</td></tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2 data-en="System requirements">系统要求</h2>
+        <table>
+            <tr><th data-en="Item">项目</th><th data-en="Requirement">要求</th></tr>
+            <tr><td data-en="OS">系统</td><td>Windows 10 / 11 (64-bit) · macOS 11+ · 主流 Linux x64</td></tr>
+            <tr><td data-en="GPU">显卡</td><td data-en="DirectX 11 capable dedicated or integrated GPU">支持 DirectX 11 的独显或集显</td></tr>
+            <tr><td data-en="Network">网络</td><td data-en="Online play needs UDP outbound; solo needs nothing">联机需要 UDP 出站；单机不需要联网</td></tr>
+            <tr><td data-en="Account">账号</td><td data-en="Slexion account for online play only">仅联机需要 Slexion 账号</td></tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h2 data-en="FAQ">常见问题</h2>
+        <ul>
+            <li><strong data-en="Login keeps spinning">登录一直转圈</strong> —— <span data-en="check the network can reach the lobby; try again after a refresh.">先确认能连上大厅，刷新后重试。</span></li>
+            <li><strong data-en="Version mismatch">提示版本不一致</strong> —— <span data-en="client and server are on different versions; update the game.">你的客户端和服务器不是同一版本，更新到最新版再进。</span></li>
+            <li><strong data-en="Kicked, can I rejoin?">被踢了能回去吗</strong> —— <span data-en="not automatically; ask the host to invite you again.">不会自动回到房间，需要房主重新放你进来。</span></li>
+            <li><strong data-en="Tab does nothing online">联机按 Tab 没反应</strong> —— <span data-en="by design: switching characters online would be free wallhack.">这是刻意的，联机下切人等于免费透视。</span></li>
+            <li><strong data-en="Struggle does nothing">火箭上按 E 没反应</strong> —— <span data-en="you get 2 struggles per capture; after that only teammates can rescue you.">每轮被绑只能挣扎 2 次，用完之后只能等队友来救。</span></li>
+        </ul>
+    </div>
+
+    <a class="back" href="/products"><i class="fa-solid fa-arrow-left"></i><span data-en="Back to products">返回产品中心</span></a>
+</div>
+<script src="/navbar.js"></script>
+<script src="/i18n.js"></script>
+<script src="/account.js?v=20260925.1"></script>
+</body>
+</html>
