@@ -7,6 +7,12 @@
 Chromium 本体是上游项目，**不在本仓库**（体积 30 GB+、文件数百万，且绝大部分与上游逐位相同）。
 本仓库提供的是**在任意一棵干净的 Chromium checkout 上重跑一遍，就能得到同样结果的脚本链**。
 
+## 成品预览
+
+| 首页 | 新标签页 | About 页 |
+|---|---|---|
+| ![首页](docs/screenshot_home.png) | ![新标签页](docs/screenshot_newtab.png) | ![About 页](docs/screenshot_about.png) |
+
 ---
 
 ## 一、仓库结构
