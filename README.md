@@ -152,9 +152,10 @@ python packaging/make_package.py \
 "SLXPAY01"    8 字节 magic
 u32           格式版本（1）
 u32           条目数
+u64           全部条目的原始总大小
   重复条目:
     u32       名称长度（UTF-8，'/' 分隔）
-    u64       原始总大小
+    u64       该条目的原始总大小
     u32       打包块大小
     u32       块数
     char[]    相对路径

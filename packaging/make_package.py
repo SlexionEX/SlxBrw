@@ -7,6 +7,7 @@ length prefix which is big endian by Qt convention):
     "SLXPAY01"          8 bytes magic
     u32                 format version (1)
     u32                 entry count
+    u64                 total uncompressed size of all entries
     repeated entries:
         u32             name length in bytes (UTF-8, '/'-separated)
         u64             total uncompressed size
